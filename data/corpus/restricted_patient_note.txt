@@ -1,0 +1,10 @@
+## Restricted Encounter Note (SYNTHETIC - PHI REDACTION TEST FIXTURE)
+Patient: John Mercer
+SSN: 123-45-6789
+MRN: 00482913
+DOB: 04/17/1961
+Phone: 415-555-0142
+Email: john.mercer@example.com
+Address: 221 Maple Street
+Warfarin is monitored with INR.
+Aadhaar: 1234 5678 9012

@@ -1,0 +1,16 @@
+name: deploy-azure
+on:
+  workflow_dispatch:
+  push: { branches: [main], paths: ["src/**", "data/**", "Dockerfile", "requirements.txt"] }
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions: { id-token: write, contents: read }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/login@v2
+        with: { client-id: "${{ secrets.AZURE_CLIENT_ID }}", tenant-id: "${{ secrets.AZURE_TENANT_ID }}", subscription-id: "${{ secrets.AZURE_SUBSCRIPTION_ID }}" }
+      - name: Build in ACR and roll the Container App
+        run: |
+          az acr build -r "${{ vars.ACR_NAME }}" -t ehcr:${{ github.sha }} .
+          az containerapp update -g "${{ vars.RG }}" -n "${{ vars.APP }}" --image "${{ vars.ACR_NAME }}.azurecr.io/ehcr:${{ github.sha }}"

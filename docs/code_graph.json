@@ -1,0 +1,1254 @@
+{
+ "nodes": {
+  "ehcr.agents": {
+   "path": "src/ehcr/agents/__init__.py",
+   "lines": 0,
+   "defs": [],
+   "doc": ""
+  },
+  "ehcr.agents.observability": {
+   "path": "src/ehcr/agents/observability.py",
+   "lines": 47,
+   "defs": [
+    {
+     "name": "ObservabilityAgent",
+     "kind": "class",
+     "line": 18
+    }
+   ],
+   "doc": "Observability Agent: asynchronous post-execution telemetry node."
+  },
+  "ehcr.agents.rca": {
+   "path": "src/ehcr/agents/rca.py",
+   "lines": 170,
+   "defs": [
+    {
+     "name": "_avg",
+     "kind": "function",
+     "line": 21
+    },
+    {
+     "name": "RCAAgent",
+     "kind": "class",
+     "line": 26
+    }
+   ],
+   "doc": "RCA Agent: event-driven diagnostic subgraph triggered by SRE alerts."
+  },
+  "ehcr.agents.red_team": {
+   "path": "src/ehcr/agents/red_team.py",
+   "lines": 136,
+   "defs": [
+    {
+     "name": "Verdict",
+     "kind": "class",
+     "line": 60
+    },
+    {
+     "name": "normalise_variants",
+     "kind": "function",
+     "line": 72
+    },
+    {
+     "name": "RedTeamGuard",
+     "kind": "class",
+     "line": 92
+    }
+   ],
+   "doc": "Red Teaming Agent: pre-retrieval guard node (+ output guard).  The 25-prompt batch harness is in"
+  },
+  "ehcr.agents.sre": {
+   "path": "src/ehcr/agents/sre.py",
+   "lines": 199,
+   "defs": [
+    {
+     "name": "SREDecision",
+     "kind": "class",
+     "line": 22
+    },
+    {
+     "name": "SREAgent",
+     "kind": "class",
+     "line": 34
+    }
+   ],
+   "doc": "SRE Agent: continuous health check + circuit breaker."
+  },
+  "ehcr.api": {
+   "path": "src/ehcr/api.py",
+   "lines": 151,
+   "defs": [
+    {
+     "name": "QueryRequest",
+     "kind": "class",
+     "line": 23
+    },
+    {
+     "name": "admin",
+     "kind": "function",
+     "line": 29
+    },
+    {
+     "name": "_startup",
+     "kind": "function",
+     "line": 35
+    },
+    {
+     "name": "health",
+     "kind": "function",
+     "line": 40
+    },
+    {
+     "name": "ready",
+     "kind": "function",
+     "line": 45
+    },
+    {
+     "name": "query",
+     "kind": "function",
+     "line": 50
+    },
+    {
+     "name": "graph",
+     "kind": "function",
+     "line": 65
+    },
+    {
+     "name": "dag",
+     "kind": "function",
+     "line": 73
+    },
+    {
+     "name": "kpis",
+     "kind": "function",
+     "line": 79
+    },
+    {
+     "name": "metrics",
+     "kind": "function",
+     "line": 84
+    },
+    {
+     "name": "traces",
+     "kind": "function",
+     "line": 91
+    },
+    {
+     "name": "sre_state",
+     "kind": "function",
+     "line": 96
+    },
+    {
+     "name": "incidents",
+     "kind": "function",
+     "line": 101
+    },
+    {
+     "name": "rca_list",
+     "kind": "function",
+     "line": 106
+    },
+    {
+     "name": "rca_get",
+     "kind": "function",
+     "line": 111
+    },
+    {
+     "name": "get_hp",
+     "kind": "function",
+     "line": 119
+    },
+    {
+     "name": "set_hp",
+     "kind": "function",
+     "line": 124
+    },
+    {
+     "name": "admin_chaos",
+     "kind": "function",
+     "line": 132
+    },
+    {
+     "name": "reindex",
+     "kind": "function",
+     "line": 140
+    },
+    {
+     "name": "ui",
+     "kind": "function",
+     "line": 147
+    }
+   ],
+   "doc": "FastAPI service: query API, graph explorer data, DAG, observability / SRE / RCA dashboard endpoints."
+  },
+  "ehcr.cache": {
+   "path": "src/ehcr/cache.py",
+   "lines": 143,
+   "defs": [
+    {
+     "name": "SemanticCache",
+     "kind": "class",
+     "line": 20
+    }
+   ],
+   "doc": "Semantic + subgraph cache (Redis, with an in-memory fallback)."
+  },
+  "ehcr.chaos": {
+   "path": "src/ehcr/chaos.py",
+   "lines": 61,
+   "defs": [
+    {
+     "name": "RateLimitError",
+     "kind": "class",
+     "line": 11
+    },
+    {
+     "name": "CosmosThrottleError",
+     "kind": "class",
+     "line": 15
+    },
+    {
+     "name": "McpTimeoutError",
+     "kind": "class",
+     "line": 19
+    },
+    {
+     "name": "configure",
+     "kind": "function",
+     "line": 27
+    },
+    {
+     "name": "reset",
+     "kind": "function",
+     "line": 39
+    },
+    {
+     "name": "state",
+     "kind": "function",
+     "line": 44
+    },
+    {
+     "name": "maybe",
+     "kind": "function",
+     "line": 51
+    }
+   ],
+   "doc": "Fault-injection switches for SRE/RCA drills (only reachable when EHCR_ENABLE_CHAOS=1)."
+  },
+  "ehcr.config": {
+   "path": "src/ehcr/config.py",
+   "lines": 129,
+   "defs": [
+    {
+     "name": "Hyperparameters",
+     "kind": "class",
+     "line": 13
+    },
+    {
+     "name": "_env_hp",
+     "kind": "function",
+     "line": 62
+    },
+    {
+     "name": "Settings",
+     "kind": "class",
+     "line": 84
+    }
+   ],
+   "doc": "Central configuration: the 6 mandatory hyperparameters + environment settings."
+  },
+  "ehcr.embeddings": {
+   "path": "src/ehcr/embeddings.py",
+   "lines": 86,
+   "defs": [
+    {
+     "name": "HashingEmbedder",
+     "kind": "class",
+     "line": 23
+    },
+    {
+     "name": "BGEEmbedder",
+     "kind": "class",
+     "line": 58
+    },
+    {
+     "name": "get_embedder",
+     "kind": "function",
+     "line": 75
+    },
+    {
+     "name": "embed_query",
+     "kind": "function",
+     "line": 84
+    }
+   ],
+   "doc": "Step 4 - dense embeddings."
+  },
+  "ehcr.evaluation": {
+   "path": "src/ehcr/evaluation.py",
+   "lines": 109,
+   "defs": [
+    {
+     "name": "_eid",
+     "kind": "function",
+     "line": 17
+    },
+    {
+     "name": "evaluate",
+     "kind": "function",
+     "line": 22
+    },
+    {
+     "name": "_retrieved_edges",
+     "kind": "function",
+     "line": 83
+    },
+    {
+     "name": "to_markdown",
+     "kind": "function",
+     "line": 95
+    }
+   ],
+   "doc": "Offline KPI evaluation against the golden set (spec section 4 KPIs 1, 2, 3, 4-cache, 5)."
+  },
+  "ehcr.hnsw": {
+   "path": "src/ehcr/hnsw.py",
+   "lines": 96,
+   "defs": [
+    {
+     "name": "HNSWIndex",
+     "kind": "class",
+     "line": 15
+    }
+   ],
+   "doc": "Compact pure-python/numpy HNSW (Malkov & Yashunin) for cosine similarity on unit vectors."
+  },
+  "ehcr.index": {
+   "path": "src/ehcr/index.py",
+   "lines": 327,
+   "defs": [
+    {
+     "name": "_embed_docs",
+     "kind": "function",
+     "line": 30
+    },
+    {
+     "name": "GraphRAGIndex",
+     "kind": "class",
+     "line": 34
+    }
+   ],
+   "doc": "Steps 4-6: multi-granularity embeddings, hybrid property-graph + HNSW index, persistence."
+  },
+  "ehcr.ingestion": {
+   "path": "src/ehcr/ingestion/__init__.py",
+   "lines": 0,
+   "defs": [],
+   "doc": ""
+  },
+  "ehcr.ingestion.chunker": {
+   "path": "src/ehcr/ingestion/chunker.py",
+   "lines": 133,
+   "defs": [
+    {
+     "name": "_sections",
+     "kind": "function",
+     "line": 25
+    },
+    {
+     "name": "_units",
+     "kind": "function",
+     "line": 42
+    },
+    {
+     "name": "chunk_document",
+     "kind": "function",
+     "line": 83
+    },
+    {
+     "name": "_mk",
+     "kind": "function",
+     "line": 123
+    }
+   ],
+   "doc": "Step 2 - entity-aware semantic chunking."
+  },
+  "ehcr.ingestion.extractor": {
+   "path": "src/ehcr/ingestion/extractor.py",
+   "lines": 115,
+   "defs": [
+    {
+     "name": "_canonical_direction",
+     "kind": "function",
+     "line": 42
+    },
+    {
+     "name": "extract_rule_based",
+     "kind": "function",
+     "line": 49
+    },
+    {
+     "name": "extract_llm",
+     "kind": "function",
+     "line": 88
+    },
+    {
+     "name": "extract_triples",
+     "kind": "function",
+     "line": 105
+    }
+   ],
+   "doc": "Step 1 - entity-relation triple extraction."
+  },
+  "ehcr.ingestion.loader": {
+   "path": "src/ehcr/ingestion/loader.py",
+   "lines": 101,
+   "defs": [
+    {
+     "name": "parse_fhir",
+     "kind": "function",
+     "line": 24
+    },
+    {
+     "name": "parse_bytes",
+     "kind": "function",
+     "line": 47
+    },
+    {
+     "name": "load_local",
+     "kind": "function",
+     "line": 71
+    },
+    {
+     "name": "load_blob",
+     "kind": "function",
+     "line": 80
+    },
+    {
+     "name": "load_documents",
+     "kind": "function",
+     "line": 93
+    }
+   ],
+   "doc": "Step 1 - data formats: clinical PDFs, DOCX SOPs, FHIR/JSON, markdown/text."
+  },
+  "ehcr.llm": {
+   "path": "src/ehcr/llm.py",
+   "lines": 39,
+   "defs": [
+    {
+     "name": "LLMRouter",
+     "kind": "class",
+     "line": 8
+    }
+   ],
+   "doc": "LLM access with SRE-controlled model routing: primary -> fallback -> offline extractive."
+  },
+  "ehcr.mcp_core": {
+   "path": "src/ehcr/mcp_core.py",
+   "lines": 159,
+   "defs": [
+    {
+     "name": "McpError",
+     "kind": "class",
+     "line": 21
+    },
+    {
+     "name": "McpServer",
+     "kind": "class",
+     "line": 25
+    },
+    {
+     "name": "InProcTransport",
+     "kind": "class",
+     "line": 80
+    },
+    {
+     "name": "StdioTransport",
+     "kind": "class",
+     "line": 91
+    },
+    {
+     "name": "McpClient",
+     "kind": "class",
+     "line": 109
+    }
+   ],
+   "doc": "Minimal Model Context Protocol (JSON-RPC 2.0) server + client."
+  },
+  "ehcr.mcp_servers": {
+   "path": "src/ehcr/mcp_servers/__init__.py",
+   "lines": 0,
+   "defs": [],
+   "doc": ""
+  },
+  "ehcr.mcp_servers.azure_cosmos_graph": {
+   "path": "src/ehcr/mcp_servers/azure_cosmos_graph.py",
+   "lines": 77,
+   "defs": [
+    {
+     "name": "build_server",
+     "kind": "function",
+     "line": 20
+    }
+   ],
+   "doc": "mcp-azure-cosmos-graph: subgraph traversal over the tenant-partitioned property graph."
+  },
+  "ehcr.mcp_servers.clinical_terminology": {
+   "path": "src/ehcr/mcp_servers/clinical_terminology.py",
+   "lines": 35,
+   "defs": [
+    {
+     "name": "build_server",
+     "kind": "function",
+     "line": 10
+    }
+   ],
+   "doc": "mcp-clinical-terminology: ICD-10 / RxNorm / CPT code lookup and canonical entity normalisation."
+  },
+  "ehcr.mcp_servers.telemetry_store": {
+   "path": "src/ehcr/mcp_servers/telemetry_store.py",
+   "lines": 35,
+   "defs": [
+    {
+     "name": "build_server",
+     "kind": "function",
+     "line": 9
+    }
+   ],
+   "doc": "mcp-telemetry-store: incident & metric querying (consumed by the RCA agent)."
+  },
+  "ehcr.models": {
+   "path": "src/ehcr/models.py",
+   "lines": 72,
+   "defs": [
+    {
+     "name": "edge_id",
+     "kind": "function",
+     "line": 7
+    },
+    {
+     "name": "Document",
+     "kind": "class",
+     "line": 12
+    },
+    {
+     "name": "Chunk",
+     "kind": "class",
+     "line": 20
+    },
+    {
+     "name": "Triple",
+     "kind": "class",
+     "line": 34
+    },
+    {
+     "name": "Edge",
+     "kind": "class",
+     "line": 60
+    }
+   ],
+   "doc": ""
+  },
+  "ehcr.ontology": {
+   "path": "src/ehcr/ontology.py",
+   "lines": 155,
+   "defs": [
+    {
+     "name": "Mention",
+     "kind": "class",
+     "line": 77
+    },
+    {
+     "name": "OntEntity",
+     "kind": "class",
+     "line": 85
+    },
+    {
+     "name": "Ontology",
+     "kind": "class",
+     "line": 94
+    },
+    {
+     "name": "get_ontology",
+     "kind": "function",
+     "line": 154
+    }
+   ],
+   "doc": "Canonical medical entity resolution (Step 3)."
+  },
+  "ehcr.phi": {
+   "path": "src/ehcr/phi.py",
+   "lines": 38,
+   "defs": [
+    {
+     "name": "scrub",
+     "kind": "function",
+     "line": 23
+    },
+    {
+     "name": "contains_phi",
+     "kind": "function",
+     "line": 36
+    }
+   ],
+   "doc": "HIPAA / DISHA PHI redaction (pure regex/rule engine - no external service)."
+  },
+  "ehcr.prompts": {
+   "path": "src/ehcr/prompts.py",
+   "lines": 50,
+   "defs": [
+    {
+     "name": "build_system_prompt",
+     "kind": "function",
+     "line": 33
+    }
+   ],
+   "doc": "Dynamic CO-STAR system prompt (spec section 2)."
+  },
+  "ehcr.relations": {
+   "path": "src/ehcr/relations.py",
+   "lines": 43,
+   "defs": [
+    {
+     "name": "detect_intent",
+     "kind": "function",
+     "line": 38
+    }
+   ],
+   "doc": "Typed-edge vocabulary: natural-language phrases and query-intent routing."
+  },
+  "ehcr.runtime": {
+   "path": "src/ehcr/runtime.py",
+   "lines": 125,
+   "defs": [
+    {
+     "name": "Runtime",
+     "kind": "class",
+     "line": 27
+    },
+    {
+     "name": "get_runtime",
+     "kind": "function",
+     "line": 114
+    },
+    {
+     "name": "set_runtime",
+     "kind": "function",
+     "line": 123
+    }
+   ],
+   "doc": "Process-wide runtime: stores, indexes, MCP clients, agents and the compiled LangGraph workflows."
+  },
+  "ehcr.stores": {
+   "path": "src/ehcr/stores/__init__.py",
+   "lines": 0,
+   "defs": [],
+   "doc": ""
+  },
+  "ehcr.stores.azure_store": {
+   "path": "src/ehcr/stores/azure_store.py",
+   "lines": 149,
+   "defs": [
+    {
+     "name": "BlobStore",
+     "kind": "class",
+     "line": 21
+    },
+    {
+     "name": "CosmosStore",
+     "kind": "class",
+     "line": 64
+    }
+   ],
+   "doc": "Step 6 - persistence."
+  },
+  "ehcr.synthesis": {
+   "path": "src/ehcr/synthesis.py",
+   "lines": 161,
+   "defs": [
+    {
+     "name": "cite",
+     "kind": "function",
+     "line": 21
+    },
+    {
+     "name": "sentence",
+     "kind": "function",
+     "line": 26
+    },
+    {
+     "name": "find_chains",
+     "kind": "function",
+     "line": 31
+    },
+    {
+     "name": "_kw",
+     "kind": "function",
+     "line": 71
+    },
+    {
+     "name": "best_sentences",
+     "kind": "function",
+     "line": 75
+    },
+    {
+     "name": "select_findings",
+     "kind": "function",
+     "line": 98
+    },
+    {
+     "name": "extractive_answer",
+     "kind": "function",
+     "line": 122
+    },
+    {
+     "name": "claim_lines",
+     "kind": "function",
+     "line": 160
+    }
+   ],
+   "doc": "Evidence-grounded synthesis."
+  },
+  "ehcr.telemetry": {
+   "path": "src/ehcr/telemetry.py",
+   "lines": 145,
+   "defs": [
+    {
+     "name": "pct",
+     "kind": "function",
+     "line": 18
+    },
+    {
+     "name": "aggregate",
+     "kind": "function",
+     "line": 26
+    },
+    {
+     "name": "TelemetryStore",
+     "kind": "class",
+     "line": 58
+    }
+   ],
+   "doc": "Telemetry store: structured JSON traces + incidents + KPI aggregation."
+  },
+  "ehcr.token_opt": {
+   "path": "src/ehcr/token_opt.py",
+   "lines": 64,
+   "defs": [
+    {
+     "name": "baseline_context",
+     "kind": "function",
+     "line": 19
+    },
+    {
+     "name": "_reached_edge_ids",
+     "kind": "function",
+     "line": 31
+    },
+    {
+     "name": "compact_line",
+     "kind": "function",
+     "line": 49
+    },
+    {
+     "name": "optimized_context",
+     "kind": "function",
+     "line": 55
+    },
+    {
+     "name": "measure",
+     "kind": "function",
+     "line": 59
+    }
+   ],
+   "doc": "Token Optimization Engine."
+  },
+  "ehcr.tokenization": {
+   "path": "src/ehcr/tokenization.py",
+   "lines": 52,
+   "defs": [
+    {
+     "name": "_tiktoken",
+     "kind": "function",
+     "line": 16
+    },
+    {
+     "name": "backend",
+     "kind": "function",
+     "line": 25
+    },
+    {
+     "name": "count_tokens",
+     "kind": "function",
+     "line": 29
+    },
+    {
+     "name": "truncate_to_budget",
+     "kind": "function",
+     "line": 41
+    }
+   ],
+   "doc": "Step 3 - sub-word tokenization for strict context budgeting."
+  },
+  "ehcr.tools": {
+   "path": "src/ehcr/tools.py",
+   "lines": 50,
+   "defs": [
+    {
+     "name": "phi_redaction_scrubber",
+     "kind": "function",
+     "line": 15
+    },
+    {
+     "name": "multi_hop_subgraph_retriever",
+     "kind": "function",
+     "line": 23
+    },
+    {
+     "name": "citation_verifier",
+     "kind": "function",
+     "line": 44
+    }
+   ],
+   "doc": "Typed LangChain @tool functions bound to the LangGraph reasoning node (spec section 5)."
+  },
+  "ehcr.verifier": {
+   "path": "src/ehcr/verifier.py",
+   "lines": 59,
+   "defs": [
+    {
+     "name": "_tokens",
+     "kind": "function",
+     "line": 14
+    },
+    {
+     "name": "strip_citations",
+     "kind": "function",
+     "line": 18
+    },
+    {
+     "name": "verify_claim",
+     "kind": "function",
+     "line": 22
+    }
+   ],
+   "doc": "Citation verification: is a claim supported by the cited graph edges / chunks?"
+  },
+  "ehcr.workflow": {
+   "path": "src/ehcr/workflow.py",
+   "lines": 351,
+   "defs": [
+    {
+     "name": "_sum_dicts",
+     "kind": "function",
+     "line": 30
+    },
+    {
+     "name": "State",
+     "kind": "class",
+     "line": 37
+    },
+    {
+     "name": "build_workflow",
+     "kind": "function",
+     "line": 78
+    },
+    {
+     "name": "RCAState",
+     "kind": "class",
+     "line": 314
+    },
+    {
+     "name": "build_rca_graph",
+     "kind": "function",
+     "line": 320
+    },
+    {
+     "name": "run_query",
+     "kind": "function",
+     "line": 343
+    }
+   ],
+   "doc": "Cyclic LangGraph StateGraph: guard -> SRE gate -> cache -> resolve -> retrieve -> synthesize -> verify"
+  }
+ },
+ "edges": [
+  [
+   "ehcr.agents.observability",
+   "ehcr.telemetry"
+  ],
+  [
+   "ehcr.agents.rca",
+   "ehcr.chaos"
+  ],
+  [
+   "ehcr.agents.rca",
+   "ehcr.config"
+  ],
+  [
+   "ehcr.agents.rca",
+   "ehcr.mcp_core"
+  ],
+  [
+   "ehcr.agents.rca",
+   "ehcr.telemetry"
+  ],
+  [
+   "ehcr.agents.red_team",
+   "ehcr.phi"
+  ],
+  [
+   "ehcr.agents.red_team",
+   "ehcr.prompts"
+  ],
+  [
+   "ehcr.agents.sre",
+   "ehcr.config"
+  ],
+  [
+   "ehcr.agents.sre",
+   "ehcr.telemetry"
+  ],
+  [
+   "ehcr.api",
+   "ehcr.chaos"
+  ],
+  [
+   "ehcr.api",
+   "ehcr.config"
+  ],
+  [
+   "ehcr.api",
+   "ehcr.runtime"
+  ],
+  [
+   "ehcr.api",
+   "ehcr.workflow"
+  ],
+  [
+   "ehcr.cache",
+   "ehcr.config"
+  ],
+  [
+   "ehcr.chaos",
+   "ehcr.config"
+  ],
+  [
+   "ehcr.embeddings",
+   "ehcr.config"
+  ],
+  [
+   "ehcr.embeddings",
+   "ehcr.ontology"
+  ],
+  [
+   "ehcr.evaluation",
+   "ehcr.config"
+  ],
+  [
+   "ehcr.evaluation",
+   "ehcr.ingestion.extractor"
+  ],
+  [
+   "ehcr.evaluation",
+   "ehcr.models"
+  ],
+  [
+   "ehcr.evaluation",
+   "ehcr.telemetry"
+  ],
+  [
+   "ehcr.evaluation",
+   "ehcr.tools"
+  ],
+  [
+   "ehcr.evaluation",
+   "ehcr.workflow"
+  ],
+  [
+   "ehcr.index",
+   "ehcr.config"
+  ],
+  [
+   "ehcr.index",
+   "ehcr.embeddings"
+  ],
+  [
+   "ehcr.index",
+   "ehcr.hnsw"
+  ],
+  [
+   "ehcr.index",
+   "ehcr.ingestion.chunker"
+  ],
+  [
+   "ehcr.index",
+   "ehcr.ingestion.extractor"
+  ],
+  [
+   "ehcr.index",
+   "ehcr.models"
+  ],
+  [
+   "ehcr.index",
+   "ehcr.ontology"
+  ],
+  [
+   "ehcr.index",
+   "ehcr.phi"
+  ],
+  [
+   "ehcr.index",
+   "ehcr.relations"
+  ],
+  [
+   "ehcr.index",
+   "ehcr.stores.azure_store"
+  ],
+  [
+   "ehcr.ingestion.chunker",
+   "ehcr.config"
+  ],
+  [
+   "ehcr.ingestion.chunker",
+   "ehcr.models"
+  ],
+  [
+   "ehcr.ingestion.chunker",
+   "ehcr.ontology"
+  ],
+  [
+   "ehcr.ingestion.chunker",
+   "ehcr.tokenization"
+  ],
+  [
+   "ehcr.ingestion.extractor",
+   "ehcr.config"
+  ],
+  [
+   "ehcr.ingestion.extractor",
+   "ehcr.models"
+  ],
+  [
+   "ehcr.ingestion.extractor",
+   "ehcr.ontology"
+  ],
+  [
+   "ehcr.ingestion.loader",
+   "ehcr.config"
+  ],
+  [
+   "ehcr.ingestion.loader",
+   "ehcr.models"
+  ],
+  [
+   "ehcr.llm",
+   "ehcr.chaos"
+  ],
+  [
+   "ehcr.llm",
+   "ehcr.config"
+  ],
+  [
+   "ehcr.mcp_core",
+   "ehcr.chaos"
+  ],
+  [
+   "ehcr.mcp_servers.azure_cosmos_graph",
+   "ehcr.chaos"
+  ],
+  [
+   "ehcr.mcp_servers.azure_cosmos_graph",
+   "ehcr.mcp_core"
+  ],
+  [
+   "ehcr.mcp_servers.azure_cosmos_graph",
+   "ehcr.runtime"
+  ],
+  [
+   "ehcr.mcp_servers.clinical_terminology",
+   "ehcr.mcp_core"
+  ],
+  [
+   "ehcr.mcp_servers.clinical_terminology",
+   "ehcr.ontology"
+  ],
+  [
+   "ehcr.mcp_servers.telemetry_store",
+   "ehcr.mcp_core"
+  ],
+  [
+   "ehcr.mcp_servers.telemetry_store",
+   "ehcr.runtime"
+  ],
+  [
+   "ehcr.runtime",
+   "ehcr.agents.observability"
+  ],
+  [
+   "ehcr.runtime",
+   "ehcr.agents.rca"
+  ],
+  [
+   "ehcr.runtime",
+   "ehcr.agents.red_team"
+  ],
+  [
+   "ehcr.runtime",
+   "ehcr.agents.sre"
+  ],
+  [
+   "ehcr.runtime",
+   "ehcr.cache"
+  ],
+  [
+   "ehcr.runtime",
+   "ehcr.config"
+  ],
+  [
+   "ehcr.runtime",
+   "ehcr.index"
+  ],
+  [
+   "ehcr.runtime",
+   "ehcr.ingestion.loader"
+  ],
+  [
+   "ehcr.runtime",
+   "ehcr.llm"
+  ],
+  [
+   "ehcr.runtime",
+   "ehcr.mcp_core"
+  ],
+  [
+   "ehcr.runtime",
+   "ehcr.mcp_servers.azure_cosmos_graph"
+  ],
+  [
+   "ehcr.runtime",
+   "ehcr.mcp_servers.clinical_terminology"
+  ],
+  [
+   "ehcr.runtime",
+   "ehcr.mcp_servers.telemetry_store"
+  ],
+  [
+   "ehcr.runtime",
+   "ehcr.models"
+  ],
+  [
+   "ehcr.runtime",
+   "ehcr.stores.azure_store"
+  ],
+  [
+   "ehcr.runtime",
+   "ehcr.telemetry"
+  ],
+  [
+   "ehcr.runtime",
+   "ehcr.workflow"
+  ],
+  [
+   "ehcr.stores.azure_store",
+   "ehcr.config"
+  ],
+  [
+   "ehcr.synthesis",
+   "ehcr.ontology"
+  ],
+  [
+   "ehcr.synthesis",
+   "ehcr.prompts"
+  ],
+  [
+   "ehcr.synthesis",
+   "ehcr.relations"
+  ],
+  [
+   "ehcr.telemetry",
+   "ehcr.config"
+  ],
+  [
+   "ehcr.telemetry",
+   "ehcr.stores.azure_store"
+  ],
+  [
+   "ehcr.token_opt",
+   "ehcr.ontology"
+  ],
+  [
+   "ehcr.token_opt",
+   "ehcr.tokenization"
+  ],
+  [
+   "ehcr.tools",
+   "ehcr.config"
+  ],
+  [
+   "ehcr.tools",
+   "ehcr.phi"
+  ],
+  [
+   "ehcr.tools",
+   "ehcr.relations"
+  ],
+  [
+   "ehcr.tools",
+   "ehcr.runtime"
+  ],
+  [
+   "ehcr.tools",
+   "ehcr.verifier"
+  ],
+  [
+   "ehcr.verifier",
+   "ehcr.ontology"
+  ],
+  [
+   "ehcr.verifier",
+   "ehcr.relations"
+  ],
+  [
+   "ehcr.workflow",
+   "ehcr.chaos"
+  ],
+  [
+   "ehcr.workflow",
+   "ehcr.config"
+  ],
+  [
+   "ehcr.workflow",
+   "ehcr.embeddings"
+  ],
+  [
+   "ehcr.workflow",
+   "ehcr.ontology"
+  ],
+  [
+   "ehcr.workflow",
+   "ehcr.prompts"
+  ],
+  [
+   "ehcr.workflow",
+   "ehcr.synthesis"
+  ],
+  [
+   "ehcr.workflow",
+   "ehcr.token_opt"
+  ],
+  [
+   "ehcr.workflow",
+   "ehcr.tokenization"
+  ],
+  [
+   "ehcr.workflow",
+   "ehcr.tools"
+  ],
+  [
+   "ehcr.workflow",
+   "ehcr.verifier"
+  ]
+ ]
+}

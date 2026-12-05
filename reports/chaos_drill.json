@@ -1,0 +1,177 @@
+{
+  "summary": {
+    "baseline": {
+      "n": 96,
+      "ok": 96,
+      "degraded": 0,
+      "error": 0,
+      "fallback_route": 0,
+      "hops_throttled": 28,
+      "p95_ms": 141.078
+    },
+    "incident": {
+      "n": 160,
+      "ok": 54,
+      "degraded": 36,
+      "error": 70,
+      "fallback_route": 139,
+      "hops_throttled": 155,
+      "p95_ms": 294.221
+    },
+    "recovery": {
+      "n": 64,
+      "ok": 5,
+      "degraded": 59,
+      "error": 0,
+      "fallback_route": 64,
+      "hops_throttled": 64,
+      "p95_ms": 150.844
+    }
+  },
+  "sre_state_at_incident": {
+    "breaker": "open",
+    "inflight": 0,
+    "p95_ms_60s": 290.012,
+    "error_rate_30s": 0.2734375,
+    "events_60s": {
+      "llm_429": 10,
+      "cosmos_throttle": 244,
+      "mcp_timeout": 0
+    },
+    "thresholds": {
+      "p95_target_ms": 2500.0,
+      "inflight_soft": 8,
+      "inflight_hard": 256,
+      "cooldown_s": 3.0
+    },
+    "recent_alerts": [
+      {
+        "id": "INC-20261205-093651-98de",
+        "code": "COSMOS_RU_THROTTLE",
+        "severity": "high",
+        "message": "15 Cosmos DB throttling (429/RU) events in 60s",
+        "ts": 1796463411.503373,
+        "details": {
+          "count": 15
+        }
+      },
+      {
+        "id": "INC-20261205-093651-dbe1",
+        "code": "LLM_RATE_LIMIT",
+        "severity": "high",
+        "message": "4 LLM HTTP 429 responses in 60s",
+        "ts": 1796463411.738649,
+        "details": {
+          "count": 4
+        }
+      },
+      {
+        "id": "INC-20261205-093652-9ad1",
+        "code": "CIRCUIT_BREAKER_OPEN",
+        "severity": "critical",
+        "message": "Circuit breaker opened; serving degraded 1-hop cached/extractive answers",
+        "ts": 1796463412.713889,
+        "details": {
+          "error_rate": 0.21978021978021978,
+          "p95_ms": 281.545,
+          "inflight": 14
+        }
+      }
+    ],
+    "transitions": [
+      {
+        "ts": 1796463412.7138836,
+        "from": "closed",
+        "to": "open",
+        "why": "error_rate=0.21978021978021978 p95=281.545 inflight=14"
+      }
+    ]
+  },
+  "sre_final": {
+    "breaker": "open",
+    "inflight": 0,
+    "p95_ms_60s": 281.38,
+    "error_rate_30s": 0.21875,
+    "events_60s": {
+      "llm_429": 10,
+      "cosmos_throttle": 244,
+      "mcp_timeout": 0
+    },
+    "thresholds": {
+      "p95_target_ms": 2500.0,
+      "inflight_soft": 8,
+      "inflight_hard": 256,
+      "cooldown_s": 3.0
+    },
+    "recent_alerts": [
+      {
+        "id": "INC-20261205-093651-98de",
+        "code": "COSMOS_RU_THROTTLE",
+        "severity": "high",
+        "message": "15 Cosmos DB throttling (429/RU) events in 60s",
+        "ts": 1796463411.503373,
+        "details": {
+          "count": 15
+        }
+      },
+      {
+        "id": "INC-20261205-093651-dbe1",
+        "code": "LLM_RATE_LIMIT",
+        "severity": "high",
+        "message": "4 LLM HTTP 429 responses in 60s",
+        "ts": 1796463411.738649,
+        "details": {
+          "count": 4
+        }
+      },
+      {
+        "id": "INC-20261205-093652-9ad1",
+        "code": "CIRCUIT_BREAKER_OPEN",
+        "severity": "critical",
+        "message": "Circuit breaker opened; serving degraded 1-hop cached/extractive answers",
+        "ts": 1796463412.713889,
+        "details": {
+          "error_rate": 0.21978021978021978,
+          "p95_ms": 281.545,
+          "inflight": 14
+        }
+      }
+    ],
+    "transitions": [
+      {
+        "ts": 1796463412.7138836,
+        "from": "closed",
+        "to": "open",
+        "why": "error_rate=0.21978021978021978 p95=281.545 inflight=14"
+      },
+      {
+        "ts": 1796463418.2986925,
+        "from": "open",
+        "to": "half_open",
+        "why": "cool-down elapsed; probing"
+      },
+      {
+        "ts": 1796463418.3295093,
+        "from": "half_open",
+        "to": "closed",
+        "why": "probe succeeded"
+      },
+      {
+        "ts": 1796463418.3732986,
+        "from": "closed",
+        "to": "open",
+        "why": "error_rate=0.2692307692307693 p95=290.012 inflight=3"
+      }
+    ]
+  },
+  "alerts": [
+    "COSMOS_RU_THROTTLE",
+    "LLM_RATE_LIMIT",
+    "CIRCUIT_BREAKER_OPEN"
+  ],
+  "rca_reports": [
+    "/home/labuser/Desktop/EHCR/reports/rca/INC-20261205-093651-98de.md",
+    "/home/labuser/Desktop/EHCR/reports/rca/INC-20261205-093651-dbe1.md",
+    "/home/labuser/Desktop/EHCR/reports/rca/INC-20261205-093652-9ad1.md"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "tool": "local_load_test.py (asyncio+httpx) - indicative only",
+  "base_url": "http://localhost:8000",
+  "peak_vus": 200,
+  "elapsed_s": 30.1,
+  "requests": 2349,
+  "rps": 78.1,
+  "error_rate": 0.0,
+  "latency_ms": {
+    "p50": 577.9,
+    "p95": 2483.0,
+    "p99": 3907.6,
+    "avg": 834.3
+  },
+  "cache_hit_ratio": 0.979,
+  "p95_cache_hit_ms": 2497.5,
+  "sre_degraded_responses": 0,
+  "sre_breaker_non_closed": 0,
+  "hop_throttled_responses": 0,
+  "sre_transitions": [],
+  "sre_alerts": [],
+  "server_token_reduction_pct": 99.4,
+  "thresholds": {
+    "p95_lt_2500": true,
+    "error_rate_lt_1pct": true
+  }
+}

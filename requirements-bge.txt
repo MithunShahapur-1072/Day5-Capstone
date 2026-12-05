@@ -1,0 +1,2 @@
+# Optional: real BAAI/bge-base-en-v1.5 embeddings (set EHCR_EMBEDDER=bge). Heavy (torch).
+sentence-transformers>=3.0

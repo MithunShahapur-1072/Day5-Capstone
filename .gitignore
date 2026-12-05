@@ -1,0 +1,10 @@
+.state/
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+reports/rca/
+graphify-out/
+tests/load/results/*.jtl
+tests/load/results/jmeter_html/

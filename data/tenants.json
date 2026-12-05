@@ -1,0 +1,4 @@
+{
+  "hospital_demo": ["*"],
+  "hospital_beta": ["formulary_anticoagulants", "hipaa_disha_manual", "fhir_medication_knowledge"]
+}

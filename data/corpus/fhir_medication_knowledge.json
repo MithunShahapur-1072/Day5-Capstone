@@ -1,0 +1,17 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {"resource": {"resourceType": "MedicationKnowledge", "id": "mk-warfarin", "code": {"text": "Warfarin"},
+      "relatedMedicationKnowledge": [
+        {"type": {"text": "interacts_with"}, "reference": [{"display": "Fluconazole"}, {"display": "Amiodarone"}, {"display": "Ibuprofen"}]}
+      ],
+      "monitoringProgram": [{"name": "INR"}]}},
+    {"resource": {"resourceType": "MedicationKnowledge", "id": "mk-simvastatin", "code": {"text": "Zocor"},
+      "relatedMedicationKnowledge": [
+        {"type": {"text": "contraindicated_with"}, "reference": [{"display": "Clarithromycin"}]}
+      ]}},
+    {"resource": {"resourceType": "MedicationKnowledge", "id": "mk-jardiance", "code": {"text": "Jardiance"},
+      "indication": ["heart failure", "type 2 diabetes"]}}
+  ]
+}

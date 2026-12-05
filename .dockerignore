@@ -1,0 +1,10 @@
+.git
+.state
+.venv
+__pycache__
+*.pyc
+reports
+tests
+docs
+.github
+infra
